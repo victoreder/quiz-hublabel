@@ -1,18 +1,24 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { MessageCircle, Check } from "lucide-react"
 
-const WHATSAPP_LINK = "https://wa.me/5511999999999" // altere para seu número
+const WHATSAPP_BASE =
+  "https://tintim.link/whatsapp/d1193b07-2756-4d71-bb5c-ab1c2f5360bd/d3d367b7-eba3-4f7b-b59f-d59bf6c12210"
 
 interface StepWhatsAppProps {
   saasName: string
   whatsappNumber?: string
 }
 
-export function StepWhatsApp({ saasName, whatsappNumber }: StepWhatsAppProps) {
-  const link = whatsappNumber
-    ? `https://wa.me/${whatsappNumber.replace(/\D/g, "")}`
-    : WHATSAPP_LINK
+export function StepWhatsApp({ saasName }: StepWhatsAppProps) {
+  const [link, setLink] = useState(WHATSAPP_BASE)
+
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    const search = window.location.search
+    setLink(search ? `${WHATSAPP_BASE}${search}` : WHATSAPP_BASE)
+  }, [])
 
   const badges = ["Resposta imediata", "Sem compromisso", "Garantia 7 dias"]
 
