@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import { Analytics } from '@vercel/analytics/next'
@@ -52,6 +53,40 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
+        <Script
+          id="meta-pixel"
+          strategy="afterInteractive"
+        >
+          {`
+            !(function(f, b, e, v, n?, t?, s?) {
+              if (f.fbq) return;
+              n = f.fbq = function() {
+                (n.callMethod ? n.callMethod : n.queue.push).apply(n, arguments as any);
+              };
+              if (!f._fbq) f._fbq = n;
+              (n as any).push = n;
+              (n as any).loaded = !0;
+              (n as any).version = '2.0';
+              (n as any).queue = [];
+              t = b.createElement(e);
+              (t as HTMLScriptElement).async = !0;
+              (t as HTMLScriptElement).src = 'https://connect.facebook.net/en_US/fbevents.js';
+              s = b.getElementsByTagName(e)[0];
+              s?.parentNode?.insertBefore(t, s);
+            })(window, document, 'script');
+            (window as any).fbq('init', '742970221622051');
+            (window as any).fbq('track', 'PageView');
+          `}
+        </Script>
+        <noscript>
+          <img
+            alt=""
+            height="1"
+            width="1"
+            style={{ display: 'none' }}
+            src="https://www.facebook.com/tr?id=742970221622051&ev=PageView&noscript=1"
+          />
+        </noscript>
         {children}
         <Analytics />
       </body>
